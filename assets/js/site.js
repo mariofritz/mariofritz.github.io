@@ -246,15 +246,7 @@
     if (!canvas || !window.GameBanner) return;
     // Add ?motion=full to the address to preview the self-playing version on a machine set to reduced motion.
     const motion = new URLSearchParams(location.search).get('motion') || 'system';
-    const legend = document.getElementById('banner-legend');
-    const banner = new window.GameBanner(canvas, {
-      motion: motion,
-      onMode: (mode) => { if (legend) legend.setAttribute('data-mode', mode); },
-    });
-    // The legend quotes the two payoffs the game is actually played with.
-    const times = (n) => String(Number(n.toFixed(2))) + '×';
-    document.querySelectorAll('[data-banner="temptation"]').forEach((node) => { node.textContent = times(banner.cfg.b); });
-    document.querySelectorAll('[data-banner="defence"]').forEach((node) => { node.textContent = times(banner.cfg.d); });
+    const banner = new window.GameBanner(canvas, { motion: motion });
     banner.start();
     window.gameBanner = banner;
   }

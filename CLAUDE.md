@@ -124,11 +124,28 @@ variables at the top of `assets/css/site.css`; change them there, not in the rul
 
 ## The banner
 
-The hero banner is a small attacker–defender game (`assets/js/banner.js`). The visitor starts as the
-defender: attacks break out at random, and inside the visitor's ring defence is amplified. The legend in
-`index.html` quotes the two payoffs; the numbers are filled in from the banner's settings, so change them
-in one place only: the options passed to `new GameBanner(…)` in `assets/js/site.js` (`temptation`, `defence`,
-`randomness`, `startAs`, …). `defence` must stay above `temptation`, otherwise the defender cannot win.
+The hero banner (`assets/js/banner.js`) is a small attacker–defender game, inspired by the spatial prisoner's
+dilemma. It is there to make one point: collaboration stops attacks, and nothing else does.
+
+- Attacks break out at random and keep spreading. Left alone they never end.
+- The ring follows the pointer. Inside it, defenders work together with the 24 cells around them instead of
+  8, and that alone beats the attack. The ring does nothing else. Keep it that way: no rule that lets an
+  attack end by itself, and none that lets the ring win without collaboration.
+- While no pointer is on the banner, the ring moves by itself from attack to attack.
+- The ring carries no label, and the legend does the explaining.
+
+The legend in `index.html` is two short sentences in a tight box on purpose; keep it short. Settings are
+options passed to `new GameBanner(…)` in `assets/js/site.js`: `outbreaks` (how many attacks at once), `pace`
+(how quickly collaboration works), `temptation`, `collaboration`, `hold`, `randomness`, …; they are
+documented at the top of `banner.js`. The visitor is always the defender; `switchSides: true` brings back the
+click that lets the visitor play the attacker for a few seconds.
+
+Attacks happen on the right-hand side only and do not spread over the headline: they stay right of the
+element marked `data-banner-clear` in `index.html`.
+
+The game stays in the background: it is drawn at the strength `--banner-alpha` (top of
+`assets/css/site.css`, 0.4). Lower that value to make it less prominent, raise it towards 1 for solid
+colours; the legend's colour squares follow it.
 
 On screens up to 900 px wide (phones) the banner only plays by itself, faintly, behind the text: it does not
 react to touch and the legend is hidden. The width is set in `banner.js` (`interactive`) and in the legend's
@@ -146,8 +163,10 @@ The Teaching section is parked in `drafts/teaching.html`; the comment at its top
 - No external fonts, scripts, trackers or embeds. Fonts are self-hosted in `assets/fonts/` (open licence).
 - All paths are relative, so the site works from any folder and from `file://`.
 - The banner respects the visitor's reduced-motion setting: nothing moves until the pointer does, and
-  it comes to rest a few seconds after the pointer stops. To preview the self-playing version on such a
-  machine, open `index.html?motion=full`.
-- Keep the banner's `speed` low (default 5 rounds per second); fast flicker over a large area is unpleasant
-  and a risk for photosensitive visitors.
+  the game stands still (attacks stay where they are) a few seconds after the pointer stops. To preview the
+  self-playing version on such a machine, open `index.html?motion=full`.
+- The banner must not distract from the text. Two options of `new GameBanner(…)` in `site.js` set its pace:
+  `speed` (rounds per second, default 5) is the tempo of the game itself, and `fade` (default 1) is how
+  slowly colours come and go. Do not raise `speed` above 5: flicker over a large area is unpleasant and a
+  risk for photosensitive visitors. The slow, accelerating fade-in is deliberate; keep it.
 - Text taken from data files is inserted as text, never as HTML. Keep it that way in `site.js`.

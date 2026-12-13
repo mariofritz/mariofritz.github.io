@@ -55,8 +55,8 @@
 <section class="hero" id="top" aria-label="Introduction">
   <canvas id="game-banner" aria-hidden="true"></canvas>
   <div class="container hero-inner">
-    <div class="hero-copy">
-      <p class="eyebrow">Trustworthy AI · AI Security and Safety</p>
+    <div class="hero-copy" data-banner-clear>
+      <p class="eyebrow">Trustworthy AI · AI Security and Safety · Cybersecurity</p>
       <h1 class="hero-title">Mario Fritz</h1>
       <p class="hero-role">Full Professor for AI and Cybersecurity at SnT, University of Luxembourg</p>
       <p class="hero-lead">Our group works on trustworthy AI and on AI security and safety, in domains such as cybersecurity, health, computer vision and natural language processing.</p>
@@ -66,18 +66,14 @@
         <a class="btn" href="#group">Group</a>
       </div>
     </div>
-    <!-- The numbers in the legend are filled in from the banner's settings; data-mode follows the side being played. -->
-    <div class="legend" id="banner-legend" data-mode="defend">
+    <!-- The legend of the banner: keep it short. Not shown on phones. -->
+    <div class="legend" id="banner-legend">
       <div class="legend-keys">
         <span><i></i>compromised</span>
-        <span><i class="is-fresh"></i>newly breached</span>
-        <span><i class="is-patch"></i>just patched</span>
+        <span><i class="is-fresh"></i>spreading</span>
+        <span><i class="is-patch"></i>patched</span>
       </div>
-      <p>Inspired by the spatial prisoner's dilemma: every cell copies its most successful neighbour.</p>
-      <div class="legend-modes">
-        <p class="when-defend"><strong>Defender:</strong> attacks break out at random, where an exploit pays <span data-banner="temptation">1.85×</span>. Inside the ring, defence is amplified <span data-banner="defence">2×</span>, so patches win. Click to switch sides.</p>
-        <p class="when-attack"><strong>Attacker:</strong> inside the ring, an exploit pays <span data-banner="temptation">1.85×</span> and breaches bloom. Outside it they are patched again. Click to switch sides.</p>
-      </div>
+      <p>Inspired by the spatial prisoner's dilemma and attacker dynamics.<br>Defenders collaborate within the circle.</p>
     </div>
   </div>
 </section>
