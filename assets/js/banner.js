@@ -16,6 +16,9 @@
  * vulnerable ground; part of the ground is hardened and cannot be exploited; and a cell only follows its
  * best neighbour with a certain probability each round, so fronts advance raggedly.
  *
+ * On narrow screens (up to 900 px, phones) the board lies behind the text. There it is drawn faintly, shows
+ * no label, and only plays by itself: touches and clicks are ignored.
+ *
  * Usage:
  *   const banner = new GameBanner(canvasElement, { motion: 'system' });
  *   banner.start();
@@ -92,6 +95,7 @@ class GameBanner {
     this.setMode(this.cfg.startAs, this.clock);
 
     this.onMove = (e) => {
+      if (!this.interactive) return;
       const r = canvas.getBoundingClientRect();
       if (!r.width || !r.height) return;
       this.ptr.x = (e.clientX - r.left) * this.w / r.width;
@@ -102,6 +106,7 @@ class GameBanner {
     };
     this.onLeave = () => { this.ptr.inside = false; this.ptr.at = -1e9; };
     this.onDown = (e) => {
+      if (!this.interactive) return;
       if (e.target && e.target.closest && e.target.closest('a, button')) return;
       this.onMove(e);
       this.setMode(this.mode === 'attack' ? 'defend' : 'attack', this.clock);
@@ -170,6 +175,9 @@ class GameBanner {
   buildGrid() {
     const c = this.canvas;
     const w = c.clientWidth, h = c.clientHeight;
+    // Narrow screens: the visitor does not steer, the banner plays by itself.
+    this.interactive = w > 900;
+    if (!this.interactive && this.ptr) { this.ptr.inside = false; this.ptr.until = 0; this.ptr.at = -1e9; }
     if (!w || !h) { this.cols = 0; return; }
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     this.w = w; this.h = h; this.dpr = dpr;

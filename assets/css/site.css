@@ -141,6 +141,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .legend-modes { display: grid; }
 .legend-modes > p { grid-area: 1 / 1; }
 .legend[data-mode="defend"] .when-attack, .legend[data-mode="attack"] .when-defend { visibility: hidden; }
+/* Up to 900 px (phones) the banner only plays by itself behind the text (see banner.js): no legend. */
+@media (max-width: 900px) { .legend { display: none; } .hero { min-height: 0; } .hero-inner { padding-top: 56px; padding-bottom: 52px; } }
 
 /* ---------- Sections ---------- */
 
@@ -216,7 +218,17 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .pub-panel pre { margin: 0 0 10px; font: 500 13px/1.6 var(--mono); color: var(--ink-2); white-space: pre-wrap; overflow-wrap: anywhere; }
 .pub-panel p { margin: 0; font-size: 16px; color: var(--ink-2); }
 .notice { padding: 18px 20px; border: 1px solid var(--line-strong); color: var(--ink-2); }
-@media (max-width: 640px) { .pub { grid-template-columns: minmax(0, 1fr); gap: 12px; } .pub-thumb { width: 132px; } }
+/* Phones: thumbnail and title side by side, authors, venue and links below at full width. */
+@media (max-width: 640px) {
+  .pub { grid-template-columns: 96px minmax(0, 1fr); gap: 0 14px; align-items: start; }
+  .pub-body { display: contents; }
+  .pub-body > * { grid-column: 1 / -1; }
+  .pub-thumb { grid-column: 1; grid-row: 1; width: 96px; height: 68px; }
+  .pub-body > .pub-title { grid-column: 2; grid-row: 1; align-self: center; font-size: 17px; }
+  .pub-body > .pub-authors { margin-top: 10px; }
+  .pub-thumb.is-empty { display: none; }
+  .pub-thumb.is-empty + .pub-body > .pub-title { grid-column: 1 / -1; }
+}
 
 /* Teaching */
 .terms { columns: 3 300px; column-gap: clamp(24px, 4vw, 48px); }

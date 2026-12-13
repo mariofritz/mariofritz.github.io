@@ -130,6 +130,10 @@ defender: attacks break out at random, and inside the visitor's ring defence is 
 in one place only: the options passed to `new GameBanner(…)` in `assets/js/site.js` (`temptation`, `defence`,
 `randomness`, `startAs`, …). `defence` must stay above `temptation`, otherwise the defender cannot win.
 
+On screens up to 900 px wide (phones) the banner only plays by itself, faintly, behind the text: it does not
+react to touch and the legend is hidden. The width is set in `banner.js` (`interactive`) and in the legend's
+media query in `site.css`; keep the two equal.
+
 ## Other text
 
 Edit `index.html` directly. Each section is marked with a comment (`<!-- ===== About ===== -->` and so on).
