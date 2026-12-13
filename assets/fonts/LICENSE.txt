@@ -1,0 +1,7 @@
+The font files in this folder are redistributed under the SIL Open Font License, Version 1.1
+(https://openfontlicense.org/open-font-license-official-text/).
+
+Barlow, Barlow Condensed   Copyright The Barlow Project Authors (https://github.com/jpt/barlow)
+JetBrains Mono             Copyright The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
+
+The files are the latin and latin-ext subsets as served by Google Fonts.

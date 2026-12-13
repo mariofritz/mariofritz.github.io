@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mario Fritz – AI and Cybersecurity at SnT, University of Luxembourg</title>
+<meta name="description" content="Mario Fritz is full professor for AI and Cybersecurity at SnT, University of Luxembourg. His group works on trustworthy AI and AI security and safety.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<script>
+  // The light theme is the default. The dark theme applies if the visitor chose it with the button in the
+  // header (remembered in this browser), or if the address ends in ?theme=dark.
+  try {
+    var theme = new URLSearchParams(location.search).get('theme') || localStorage.getItem('theme');
+    if (theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+  } catch (e) {}
+</script>
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Mario Fritz",
+  "honorificPrefix": "Prof. Dr.",
+  "jobTitle": "Full Professor for AI and Cybersecurity",
+  "affiliation": { "@type": "CollegeOrUniversity", "name": "Interdisciplinary Centre for Security, Reliability and Trust (SnT), University of Luxembourg", "url": "https://www.uni.lu/snt-en/" },
+  "sameAs": ["https://scholar.google.de/citations?user=4V1nNm4AAAAJ&hl=en&oi=ao", "https://www.semanticscholar.org/author/Mario-Fritz/1739548"]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#about">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top"><span class="brand-name">Mario Fritz</span><span class="brand-org">SnT<br>University of Luxembourg</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#group">Group</a>
+      <a href="#publications">Publications</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+
+<!-- ===== Hero. The canvas is the interactive banner (assets/js/banner.js). ===== -->
+<section class="hero" id="top" aria-label="Introduction">
+  <canvas id="game-banner" aria-hidden="true"></canvas>
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow">Trustworthy AI · AI Security and Safety</p>
+      <h1 class="hero-title">Mario Fritz</h1>
+      <p class="hero-role">Full Professor for AI and Cybersecurity at SnT, University of Luxembourg</p>
+      <p class="hero-lead">Our group works on trustworthy AI and on AI security and safety, in domains such as cybersecurity, health, computer vision and natural language processing.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#publications">Publications</a>
+        <a class="btn" href="#positions">Open positions</a>
+        <a class="btn" href="#group">Group</a>
+      </div>
+    </div>
+    <!-- The numbers in the legend are filled in from the banner's settings; data-mode follows the side being played. -->
+    <div class="legend" id="banner-legend" data-mode="defend">
+      <div class="legend-keys">
+        <span><i></i>compromised</span>
+        <span><i class="is-fresh"></i>newly breached</span>
+        <span><i class="is-patch"></i>just patched</span>
+      </div>
+      <p>A spatial prisoner's dilemma: every cell copies its most successful neighbour.</p>
+      <div class="legend-modes">
+        <p class="when-defend"><strong>Defender:</strong> attacks break out at random, where an exploit pays <span data-banner="temptation">1.85×</span>. Inside the ring, defence is amplified <span data-banner="defence">2×</span>, so patches win. Click to switch sides.</p>
+        <p class="when-attack"><strong>Attacker:</strong> inside the ring, an exploit pays <span data-banner="temptation">1.85×</span> and breaches bloom. Outside it they are patched again. Click to switch sides.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== About ===== -->
+<section class="section" id="about">
+  <div class="container about">
+    <figure class="about-photo" style="margin: 0">
+      <img src="assets/img/mario-fritz-talk.jpg" alt="Mario Fritz giving a talk" width="1101" height="1400">
+    </figure>
+    <div class="about-body">
+      <div class="section-head">
+        <h2>About</h2>
+      </div>
+      <p>I am full professor for AI and Cybersecurity at the Interdisciplinary Centre for Security, Reliability and Trust (SnT) of the University of Luxembourg.</p>
+      <p>Our group is working on Trustworthy AI and AI Security and Safety in various domains like Cybersecurity, Health, Computer Vision and Natural Language Processing.</p>
+
+      <dl class="facts">
+        <div><dt>Full Professor for AI and Cybersecurity</dt><dd><a href="https://www.uni.lu/snt-en/">SnT, University of Luxembourg</a></dd></div>
+        <div><dt>Fellow</dt><dd><a href="https://ellis.eu/">European Laboratory for Learning and Intelligent Systems (ELLIS)</a></dd></div>
+        <div><dt>Previously</dt><dd>Faculty at the <a href="https://cispa.saarland">CISPA Helmholtz Center for Information Security</a> and Professor at <a href="https://saarland-informatics-campus.de/en/forschung-research/advisors/">Saarland University</a></dd></div>
+      </dl>
+
+      <div class="link-row">
+        <a class="btn" href="https://scholar.google.de/citations?user=4V1nNm4AAAAJ&amp;hl=en&amp;oi=ao">Google Scholar</a>
+        <a class="btn" href="https://www.semanticscholar.org/author/Mario-Fritz/1739548">Semantic Scholar</a>
+      </div>
+
+      <div class="callout" id="positions">
+        <div>
+          <h3>Open positions</h3>
+          <p>We are looking for PhD students and postdocs. Several positions are open at SnT. Please get in touch.</p>
+        </div>
+        <a class="btn btn-primary" href="mailto:mario.fritz@ellis.eu">mario.fritz@ellis.eu</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Research ===== -->
+<section class="section" id="research">
+  <div class="container">
+    <div class="section-head">
+      <h2>Research</h2>
+      <p>Trustworthy AI and AI security and safety, with recent projects around trustworthy machine learning, health and privacy, and work on policy and regulation.</p>
+    </div>
+    <div class="two-col">
+      <div>
+        <h3 class="sub">Projects and initiatives</h3>
+        <ul class="item-list">
+          <li><strong>PI:</strong> <a href="https://apigateway.agilitypr.com/distributions/history/52135e0b-9025-48a8-9120-2490054de249">European Large Open Multi-Modal Foundation Models for Robust Generalization on Arbitrary Data Streams (ELLIOT)</a></li>
+          <li><strong>Coordinator and PI:</strong> <a href="https://elsa-ai.eu/">European Lighthouse on Secure and Safe AI (ELSA)</a></li>
+          <li><strong>Coordinator and PI:</strong> PriSyn: Representative, synthetic health data with strong privacy guarantees (BMBF)</li>
+          <li><strong>PI:</strong> <a href="https://www.forschung-it-sicherheit-kommunikationssysteme.de/projekte/aigency">AIgency &#8220;Opportunities and Risks of generative AI in Cybersecurity&#8221; (BMBF)</a></li>
+          <li><strong>PI:</strong> PrivateAIM &#8211; sichere verteilte Auswertung medizinischer Daten (Medizin Informatik Initiative)</li>
+          <li><strong>Leading Scientist:</strong> <a href="https://hmsp.center/">Helmholtz Medical Security, Privacy, and AI Research Center (HMSP)</a></li>
+          <li><strong>Coordinator and PI:</strong> ImageTox: Automated image-based detection of early toxicity events in zebrafish larvae</li>
+          <li><strong>PI:</strong> Integrated Early Warning System for Local Recognition, Prevention, and Control for Epidemic Outbreaks (LOKI)</li>
+          <li><strong>Partner-PI:</strong> <a href="https://ghga.dkfz.de/">The German Human Genome-Phenome Archive (GHGA)</a></li>
+          <li><strong>Coordinator and PI:</strong> <a href="https://tfda.hmsp.center/">Trustworthy Federated Data Analytics Project (TFDA)</a></li>
+          <li><strong>Coordinator and PI:</strong> <a href="https://progenegen.hmsp.center/">Protecting Genetic Data with Synthetic Cohorts from Deep Generative Models (PRO-GENE-GEN)</a></li>
+          <li>Member of working group in &#8220;Forum Gesundheit&#8221; of BMBF: <a href="https://www.gesundheitsforschung-bmbf.de/de/forum-gesundheitsforschung-5787.php">&#8220;AG Nutzbarmachung digitaler Daten für KI-Entwicklungen in der Gesundheitsforschung&#8221;</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sub">Policy, regulation and outreach</h3>
+        <ul class="item-list">
+          <li>Frontier AI expert <a href="https://digital-strategy.ec.europa.eu/en/library/ai-office-publishes-frontier-ai-expert-findings-eu-competitiveness-sovereignty-and-security">Findings on EU competitiveness, sovereignty and security</a></li>
+          <li>Member of the <a href="https://digital-strategy.ec.europa.eu/en/policies/ai-scientific-panel">AI Act Scientific Panel</a></li>
+          <li>Expert for AI Cybersecurity Uplift Study &#8220;Toward Quantitative Modeling of Cybersecurity Risks Due to AI Misuse&#8221;</li>
+          <li>Independent Expert study on technical means for implementing article 50 of EU AI Act towards the code of practice</li>
+          <li>Scientific Lead of the CISPA-ELLIS Summerschool 2025 on &#8220;Trustworthy AI &#8211; Secure and Safe Foundation Models&#8221;</li>
+          <li>Panel on &#8220;Loss of Control&#8221; at EU AI Office Workshop on &#8220;Towards defining best practices for systemic risk evaluations&#8221;</li>
+          <li>Keynote on &#8220;Security and Safety of LLMs and AI Agents&#8221; at 18th ACM International Conference on Web Search and Data Mining</li>
+          <li>Talk on &#8220;Fundamental Risks in the Current Deployment of General-Purpose AI Models: What Have We (Not) Learnt From Cybersecurity?&#8221; at European AI Office workshop “Evaluating General-Purpose AI Models with Systemic Risk”</li>
+          <li>Expert opinion for evidence review report “Successful and timely uptake of artificial intelligence in science in the EU”</li>
+          <li>Co-Author &#8220;ELSA Strategic Research Agenda: Facing the Grand Challenges of Secure and Safe AI&#8221;</li>
+          <li>Co-Author &#8220;AI, Data, and Robotics ‘made in Europe’: Research agendas from the EU AI and robotics Networks of Excellence&#8221;</li>
+          <li>Lecture at Artificial Intelligence Doctoral Academy (AIDA) on &#8220;Trustworthy AI and A Cybersecurity Perspective on Large Language Models&#8221;</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Group. Filled in from data/people.js ===== -->
+<section class="section" id="group">
+  <div class="container">
+    <div class="section-head">
+      <h2>Group</h2>
+    </div>
+    <div id="people">
+      <noscript><p class="notice">The list of group members needs JavaScript.</p></noscript>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Publications. Filled in from data/publications.js ===== -->
+<section class="section" id="publications">
+  <div class="container">
+    <div class="section-head">
+      <h2>Publications</h2>
+    </div>
+    <div class="pub-controls">
+      <label class="grow">Search
+        <input type="search" id="pub-search" placeholder="Title, author or venue" autocomplete="off">
+      </label>
+      <label>Year
+        <select id="pub-year"><option value="">All years</option></select>
+      </label>
+      <label>Type
+        <select id="pub-type"><option value="">All types</option></select>
+      </label>
+    </div>
+    <p class="pub-status" id="pub-status" aria-live="polite"></p>
+    <div id="publication-list">
+      <noscript><p class="notice">The publication list needs JavaScript. All publications are also on <a href="https://scholar.google.de/citations?user=4V1nNm4AAAAJ&amp;hl=en&amp;oi=ao">Google Scholar</a>.</p></noscript>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Contact ===== -->
+<section class="section contact" id="contact">
+  <div class="container">
+    <div class="section-head">
+      <h2>Contact</h2>
+    </div>
+    <div class="two-col">
+      <address>
+        <strong>Prof. Dr. Mario Fritz</strong><br>
+        Interdisciplinary Centre for Security, Reliability and Trust (SnT)<br>
+        University of Luxembourg<br>
+        29, Avenue J.F. Kennedy<br>
+        L-1855 Luxembourg
+      </address>
+      <div>
+        <p>Email: <a href="mailto:mario.fritz@ellis.eu">mario.fritz@ellis.eu</a></p>
+        <p><a href="https://www.uni.lu/snt-en/">SnT at the University of Luxembourg</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p><strong>Mario Fritz</strong> · SnT, University of Luxembourg</p>
+    <p>The banner is a spatial prisoner's dilemma after Nowak and May (1992).</p>
+  </div>
+</footer>
+
+<script src="data/people.js"></script>
+<script src="data/publications.js"></script>
+<script src="assets/js/banner.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
