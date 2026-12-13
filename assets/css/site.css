@@ -27,7 +27,7 @@
   --banner-ring: #1e3446;   /* banner: the defender's ring */
   --banner-dot: #1e3446;    /* banner: the resting cells */
   --banner-dot-alpha: 0.2;
-  --banner-alpha: 0.4;      /* banner: how strongly the game is drawn on the right-hand side (1 = solid) */
+  --banner-alpha: 0.28;     /* banner: how strongly the game is drawn on the right-hand side (1 = solid) */
   --banner-label-bg: #ffffff;
   --header-bg: rgba(255, 255, 255, 0.95);
   --panel-bg: rgba(255, 255, 255, 0.95);
@@ -134,7 +134,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .legend p { margin: 0; }
 .legend-keys { display: flex; flex-wrap: wrap; gap: 2px 16px; font-family: var(--condensed); font-weight: 500; font-size: 16px; color: var(--ink); }
 .legend-keys span { display: inline-flex; align-items: center; gap: 7px; }
-.legend-keys i { width: 11px; height: 11px; background: var(--accent); opacity: var(--banner-alpha); }
+.legend-keys i { width: 11px; height: 11px; background: var(--accent); opacity: max(var(--banner-alpha), 0.55); }
 .legend-keys .is-fresh { background: var(--fresh); }
 .legend-keys .is-patch { background: var(--patch); }
 /* The two explanations share one grid cell, so the box keeps its height when the side changes. */

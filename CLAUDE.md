@@ -135,7 +135,8 @@ dilemma. It is there to make one point: collaboration stops attacks, and nothing
 - The ring carries no label, and the legend does the explaining.
 
 The legend in `index.html` is two short sentences in a tight box on purpose; keep it short. Settings are
-options passed to `new GameBanner(…)` in `assets/js/site.js`: `outbreaks` (how many attacks at once), `pace`
+options passed to `new GameBanner(…)` in `assets/js/site.js`: `outbreaks` (how many attacks at once),
+`spacing` (the time between outbreaks), `pace`
 (how quickly collaboration works), `temptation`, `collaboration`, `hold`, `randomness`, …; they are
 documented at the top of `banner.js`. The visitor is always the defender; `switchSides: true` brings back the
 click that lets the visitor play the attacker for a few seconds.
@@ -144,8 +145,8 @@ Attacks happen on the right-hand side only and do not spread over the headline: 
 element marked `data-banner-clear` in `index.html`.
 
 The game stays in the background: it is drawn at the strength `--banner-alpha` (top of
-`assets/css/site.css`, 0.4). Lower that value to make it less prominent, raise it towards 1 for solid
-colours; the legend's colour squares follow it.
+`assets/css/site.css`, 0.28). Lower that value to make it less prominent, raise it towards 1 for solid
+colours; the legend's colour squares follow it, but stay strong enough to tell the three colours apart.
 
 On screens up to 900 px wide (phones) the banner only plays by itself, faintly, behind the text: it does not
 react to touch and the legend is hidden. The width is set in `banner.js` (`interactive`) and in the legend's

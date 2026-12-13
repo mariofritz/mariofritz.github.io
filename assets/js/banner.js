@@ -9,7 +9,7 @@
  *
  * What the banner shows: collaboration stops attacks, and nothing else does.
  *
- *   Attacks break out at random places, often several in quick succession. An attack first bursts over
+ *   Attacks break out at random places, a few seconds apart. An attack first bursts over
  *   an irregular patch of ground, then keeps creeping outwards, faster the larger it gets. Left alone it
  *   never ends and never gives ground back for long.
  *
@@ -55,6 +55,8 @@
  *                collaborating defenders that gives way each round
  *   outbreaks    how many attacks can be open at the same time (default 9; never more than 4 on narrow
  *                screens)
+ *   spacing      the time between outbreaks, as a factor (default 1: with a few attacks open, a new one
+ *                starts every 3 to 8 seconds; 2 doubles the pauses)
  *   randomness   0-1 (default 0.6): 0 is the strict, symmetric game; higher gives more ragged shapes
  *   cell         cell size in px (default 12)
  *   speed        rounds per second (default 5). The tempo of the game: how fast attacks appear, spread
@@ -93,6 +95,7 @@ class GameBanner {
       hold: num(o.hold, 0.85, 0, 1),
       pace: num(o.pace, 0.65, 0.1, 1),
       outbreaks: Math.round(num(o.outbreaks, 9, 1, 32)),
+      spacing: num(o.spacing, 1, 0.2, 10),
       rnd: num(o.randomness, 0.6, 0, 1),
       radius: num(o.radius, 130, 30, 400),
       sides: o.switchSides === true,
@@ -204,7 +207,7 @@ class GameBanner {
     const attack = this.cfg.accent || v('--accent', '#ff5a36');
     const patch = v('--patch', '#4cc9f0');
     const alpha = parseFloat(v('--banner-dot-alpha', '0.1'));
-    const strength = parseFloat(v('--banner-alpha', '0.4'));
+    const strength = parseFloat(v('--banner-alpha', '0.28'));
     this.col = {
       attack: attack,
       fresh: v('--fresh', '#ffd166'),
@@ -215,7 +218,7 @@ class GameBanner {
       dot: v('--banner-dot', '#ffffff'),
       dotAlpha: isFinite(alpha) ? alpha : 0.1,
       labelBg: v('--banner-label-bg', '#0a0d12'),
-      alpha: isFinite(strength) ? Math.max(0.05, Math.min(1, strength)) : 0.4,
+      alpha: isFinite(strength) ? Math.max(0.05, Math.min(1, strength)) : 0.28,
     };
     if (this.cols) this.buildMask();
   }
@@ -426,7 +429,7 @@ class GameBanner {
     for (let r = 0; r < 24; r++) this.step(now);
     // The ring leaves them alone until they have faded in.
     for (let z = 0; z < this.zones.length; z++) this.zones[z].seenAt = now + 2000 * this.cfg.fade + (1500 + 1500 * this.rand()) * this.slow;
-    this.nextBreachAt = now + 1500 * this.slow;
+    this.nextBreachAt = now + 2500 * this.slow * this.cfg.spacing;
     this.cur = cur; this.zoneOn = on;
   }
 
@@ -671,10 +674,10 @@ class GameBanner {
     if (open < most && now >= this.nextBreachAt && (!this.calm || this.live)) {
       this.openBreach(now);
       // The next one follows soon on a clean board, and after a longer pause while others are open.
-      // Outbreaks often come in quick succession. The more are open already, the longer the next one takes,
-      // so a visitor who keeps at it can get ahead.
-      const quick = rand() < (open < most / 2 ? 0.4 : 0.15);
-      this.nextBreachAt = now + this.slow * (open === 0 ? 400 + 900 * rand() : quick ? 250 + 350 * rand() : (800 + 1400 * rand()) * (1 + 1.8 * open / most));
+      // Now and then two outbreaks come in quick succession. The more are open already, the longer the next
+      // one takes, so a visitor who keeps at it can get ahead.
+      const quick = rand() < (open < most / 2 ? 0.2 : 0.08);
+      this.nextBreachAt = now + this.slow * this.cfg.spacing * (open === 0 ? 800 + 1500 * rand() : quick ? 600 + 800 * rand() : (1800 + 2800 * rand()) * (1 + 1.8 * open / most));
     }
   }
 
