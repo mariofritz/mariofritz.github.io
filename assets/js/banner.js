@@ -58,7 +58,7 @@
  *   spacing      the time between outbreaks, as a factor (default 1: with a few attacks open, a new one
  *                starts every 3 to 8 seconds; 2 doubles the pauses)
  *   randomness   0-1 (default 0.6): 0 is the strict, symmetric game; higher gives more ragged shapes
- *   cell         cell size in px (default 12)
+ *   cell         size of a block in px (default 22)
  *   speed        rounds per second (default 5). The tempo of the game: how fast attacks appear, spread
  *                and are stopped, and how fast the ring moves by itself. Lower is calmer; do not go above 5
  *   fade         how slowly colours come and go, whatever the speed (default 1: a compromised cell takes
@@ -86,7 +86,7 @@ class GameBanner {
     const reach = Math.round(num(o.collaboration, 2, 1, 4));
     this.cfg = {
       accent: o.accent || '',
-      cell: Math.round(num(o.cell, 12, 6, 28)),
+      cell: Math.round(num(o.cell, 22, 6, 40)),
       speed: num(o.speed, 5, 0.5, 30),
       fade: num(o.fade, 1, 0.1, 4),
       b: num(o.temptation, 1.85, 1, 2.5),
@@ -278,6 +278,7 @@ class GameBanner {
     // Attacks keep clear of the text: no further left than the right edge of the element marked
     // data-banner-clear, and never over more than the right 55 % of a wide banner.
     this.xMin = 0;
+    this.edge = Math.max(3, Math.round(72 / p));   // width of that ragged edge, in blocks
     if (w > 900) {
       let edge = 0;
       const box = c.getBoundingClientRect();
@@ -396,7 +397,7 @@ class GameBanner {
         const x = fx + (k === 0 ? 1 : k === 1 ? -1 : 0), y = fy + (k === 2 ? 1 : k === 3 ? -1 : 0);
         if (x < xMin || x >= cols || y < 0 || y >= rows) continue;
         // Towards the text the ground gets harder to take, so that attacks end in a ragged edge, not a wall.
-        if (xMin && x < xMin + 6 && rand() > ((x - xMin + 1) / 7) ** 2) continue;
+        if (xMin && x < xMin + this.edge && rand() > ((x - xMin + 1) / (this.edge + 1)) ** 2) continue;
         const i = y * cols + x;
         if (this.hot[i] || !this.vul[i]) continue;
         if (burst && Math.hypot(x + 0.5 - zn.x, y + 0.5 - zn.y) > zn.reach) continue;
