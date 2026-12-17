@@ -553,25 +553,27 @@ window.SITE_DATA.publications = [
   },
   {
     "key": "lorenz2026scalabledelphilargelanguage",
-    "type": "techreport",
+    "type": "inproceedings",
     "title": "Scalable Delphi: Large Language Models for Structured Risk Estimation",
     "authors": [
       "Tobias Lorenz",
       "Mario Fritz"
     ],
-    "year": 2026,
-    "date": "2026-01-01",
-    "venue": "arXiv",
+    "year": 2027,
+    "date": "2027-04-26",
+    "venue": "Fifteenth International Conference on Learning Representations (ICLR)",
+    "note": "to appear",
     "image": "assets/img/pubs/lorenz2026scalabledelphilargelanguage.png",
     "links": [
       {
         "label": "arXiv",
         "url": "https://arxiv.org/abs/2602.08889"
+      },
+      {
+        "label": "PDF",
+        "url": "https://arxiv.org/pdf/2602.08889"
       }
-    ],
-    "extra": {
-      "howpublished": "ArXiv"
-    }
+    ]
   },
   {
     "key": "anani2026certifiedcircuitsstabilityguarantees",
@@ -600,8 +602,8 @@ window.SITE_DATA.publications = [
   },
   {
     "key": "kaushik2026inmultiagentcollusioninitation",
-    "type": "techreport",
-    "title": "Who Else Is In? Multi-Agent Collusion Initation Via Strategic Vagueness",
+    "type": "inproceedings",
+    "title": "Who Else Is In? Multi-Agent Collusion Initiation via Strategic Vagueness",
     "authors": [
       "Pramod Kaushik",
       "Sarath Sivaprasad",
@@ -611,14 +613,19 @@ window.SITE_DATA.publications = [
       "Bruno Lepri",
       "Sahar Abdelnabi"
     ],
-    "year": 2026,
-    "date": "2026-01-01",
-    "venue": "arXiv",
+    "year": 2027,
+    "date": "2027-04-26",
+    "venue": "Fifteenth International Conference on Learning Representations (ICLR)",
+    "note": "to appear",
     "image": "assets/img/pubs/kaushik2026inmultiagentcollusioninitation.png",
     "links": [
       {
         "label": "arXiv",
         "url": "https://arxiv.org/abs/2610.37984"
+      },
+      {
+        "label": "PDF",
+        "url": "https://arxiv.org/pdf/2610.37984"
       }
     ]
   },
@@ -670,8 +677,41 @@ window.SITE_DATA.publications = [
     ]
   },
   {
+    "key": "pulipaka27iclr",
+    "type": "inproceedings",
+    "title": "Hidden in Memory: Sleeper Memory Poisoning in LLM Agents",
+    "authors": [
+      "Sidharth Pulipaka",
+      "Stanislau Hlebik",
+      "Leonidas Raghav",
+      "Sahar Abdelnabi",
+      "Vyas Raina",
+      "Ivaxi Sheth",
+      "Mario Fritz"
+    ],
+    "year": 2027,
+    "date": "2027-04-26",
+    "venue": "Fifteenth International Conference on Learning Representations (ICLR)",
+    "note": "to appear",
+    "image": "assets/img/pubs/pulipaka27iclr.png",
+    "links": [
+      {
+        "label": "arXiv",
+        "url": "https://arxiv.org/abs/2605.15338"
+      },
+      {
+        "label": "PDF",
+        "url": "https://arxiv.org/pdf/2605.15338"
+      },
+      {
+        "label": "Code",
+        "url": "https://github.com/ivaxi0s/agent-poisoning-memory"
+      }
+    ]
+  },
+  {
     "key": "pulipaka2026shareborneaivirusmemoryhopping",
-    "type": "techreport",
+    "type": "inproceedings",
     "title": "Share-Borne AI Virus: Memory-Hopping Attacks Across LLM Agents",
     "authors": [
       "Sidharth Pulipaka",
@@ -682,14 +722,23 @@ window.SITE_DATA.publications = [
       "Ivaxi Sheth",
       "Mario Fritz"
     ],
-    "year": 2026,
-    "date": "2026-01-01",
-    "venue": "arXiv",
+    "year": 2027,
+    "date": "2027-04-26",
+    "venue": "Fifteenth International Conference on Learning Representations (ICLR)",
+    "note": "to appear",
     "image": "assets/img/pubs/pulipaka2026shareborneaivirusmemoryhopping.png",
     "links": [
       {
         "label": "arXiv",
         "url": "https://arxiv.org/abs/2609.35576"
+      },
+      {
+        "label": "PDF",
+        "url": "https://arxiv.org/pdf/2609.35576"
+      },
+      {
+        "label": "Code",
+        "url": "https://github.com/psidharth567/Share-Borne-Virus"
       }
     ]
   },
