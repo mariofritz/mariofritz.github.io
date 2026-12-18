@@ -184,7 +184,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .person-initials { font-weight: 700; font-size: 34px; color: var(--muted); }
 .person-name { margin: 10px 0 0; font-weight: 700; font-size: 17px; line-height: 1.3; }
 .person-role { margin: 2px 0 0; font-size: 15px; color: var(--muted); line-height: 1.35; }
-.alumni { margin-top: 60px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px clamp(24px, 4vw, 48px); align-items: start; }
+.alumni { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px clamp(24px, 4vw, 48px); align-items: start; }
 .alumni h3 { font-size: 24px; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--ink); }
 .alumni li { padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 17px; line-height: 1.35; font-weight: 500; }
 .alumni .now { display: block; color: var(--muted); font-size: 15px; font-weight: 400; }
@@ -198,8 +198,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .pub-controls select { padding-right: 34px; }
 .pub-status { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; min-height: 46px; margin: 0 0 8px; color: var(--muted); font-size: 16px; }
 .pub-year { font-size: 30px; margin: 40px 0 6px; padding-bottom: 10px; border-bottom: 2px solid var(--ink); }
-.pub { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 20px; padding: 20px 0; border-bottom: 1px solid var(--line); }
-.pub-thumb { width: 132px; height: 92px; border: 1px solid var(--line); background: #ffffff; overflow: hidden; display: grid; place-items: center; }
+.pub { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.pub-thumb { width: 200px; height: 140px; border: 1px solid var(--line); background: #ffffff; overflow: hidden; display: grid; place-items: center; }
 .pub-thumb img { width: 100%; height: 100%; object-fit: contain; }
 .pub-thumb.is-empty { background: var(--surface); }
 .pub-title { margin: 0; font-weight: 700; font-size: 19px; line-height: 1.3; color: var(--ink); }
@@ -217,10 +217,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .notice { padding: 18px 20px; border: 1px solid var(--line-strong); color: var(--ink-2); }
 /* Phones: thumbnail and title side by side, authors, venue and links below at full width. */
 @media (max-width: 640px) {
-  .pub { grid-template-columns: 96px minmax(0, 1fr); gap: 0 14px; align-items: start; }
+  .pub { grid-template-columns: 128px minmax(0, 1fr); gap: 0 14px; align-items: start; }
   .pub-body { display: contents; }
   .pub-body > * { grid-column: 1 / -1; }
-  .pub-thumb { grid-column: 1; grid-row: 1; width: 96px; height: 68px; }
+  .pub-thumb { grid-column: 1; grid-row: 1; width: 128px; height: 90px; }
   .pub-body > .pub-title { grid-column: 2; grid-row: 1; align-self: center; font-size: 17px; }
   .pub-body > .pub-authors { margin-top: 10px; }
   .pub-thumb.is-empty { display: none; }

@@ -58,7 +58,7 @@
     root.append(el('p', { class: 'notice', text: 'This list could not be loaded. ' + file + ' is missing or has a syntax error (run: python3 tools/check.py).' }));
   }
 
-  // ---- Group -------------------------------------------------------------------
+  // ---- Group, and the alumni in their own section further down the page ----------
 
   function renderPeople() {
     const root = document.getElementById('people');
@@ -82,8 +82,18 @@
       }
       root.append(grid);
     }
+  }
+
+  function renderAlumni() {
+    const root = document.getElementById('alumni-list');
+    if (!root) return;
+    const people = DATA.people;
+    if (!people || !Array.isArray(people.groups)) return notice(root, 'data/people.js');
+    root.textContent = '';
 
     const alumni = (people.alumni || []).filter((g) => g.members && g.members.length);
+    const section = document.getElementById('alumni');
+    if (section) section.hidden = !alumni.length;
     if (alumni.length) {
       const wrap = el('div', { class: 'alumni' });
       for (const group of alumni) {
@@ -278,7 +288,7 @@
     });
   }
 
-  function init() { initTheme(); initBanner(); renderPeople(); initPublications(); }
+  function init() { initTheme(); initBanner(); renderPeople(); renderAlumni(); initPublications(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();

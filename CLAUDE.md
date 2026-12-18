@@ -96,7 +96,8 @@ so position in the file does not matter.
 
 ### Change group members
 
-`data/people.js` has two lists: `groups` (current members, shown with photos) and `alumni` (names only).
+`data/people.js` has two lists: `groups` (current members, shown with photos in the Group section) and
+`alumni` (names only, shown in the Alumni section, between Publications and Contact).
 
 ```json
 { "name": "First Last", "photo": "assets/img/people/first-last.jpg", "url": "https://…", "role": "optional line under the name" }
